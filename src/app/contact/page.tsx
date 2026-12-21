@@ -140,7 +140,7 @@ export default function Contact() {
                 Surprise!
               </h2>
               <p className="mb-6 font-semibold text-black-primary">
-                {answer}! Makasih sudah suka, Dila! 💕
+                {answer}! mamas ganteng banget deh! 💕
               </p>
               <button
                 type="button"

@@ -13,19 +13,35 @@ export function Settings() {
   const [petEnable, setPetEnable] = useState(true)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
+  const [needsUserInteraction, setNeedsUserInteraction] = useState(false)
   const [volume, setVolume] = useState(DEFAULT_VOLUME)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
-    const audio = new Audio()
-    audio.preload = 'none'
-    audio.src = '/dila-birthday-song.mp3'
+    let isMounted = true
+    const audio = new Audio('/dila-birthday-song.mp3')
+    audio.preload = 'auto'
     audio.volume = DEFAULT_VOLUME
     const handleEnded = () => setIsPlaying(false)
     audio.addEventListener('ended', handleEnded)
     audioRef.current = audio
 
+    void audio.play().then(
+      () => {
+        if (isMounted) setIsPlaying(true)
+      },
+      (error: unknown) => {
+        if (!isMounted) return
+        if (error instanceof DOMException && error.name === 'NotAllowedError') {
+          setNeedsUserInteraction(true)
+          return
+        }
+        console.error('Unable to autoplay the birthday song.', error)
+      },
+    )
+
     return () => {
+      isMounted = false
       audio.pause()
       audio.removeEventListener('ended', handleEnded)
       audioRef.current = null
@@ -38,7 +54,10 @@ export function Settings() {
 
     if (audio.paused) {
       void audio.play().then(
-        () => setIsPlaying(true),
+        () => {
+          setIsPlaying(true)
+          setNeedsUserInteraction(false)
+        },
         (error: unknown) => {
           console.error('Unable to play the birthday song.', error)
           setIsPlaying(false)
@@ -52,6 +71,15 @@ export function Settings() {
 
   return (
     <>
+      {needsUserInteraction && !isPlaying && (
+        <button
+          type="button"
+          onClick={toggle}
+          className="fixed bottom-6 left-1/2 z-30 -translate-x-1/2 rounded-xl border-2 border-black-primary bg-yellow-primary px-4 py-3 font-semibold text-black-primary shadow-button-card hover:bg-orange-primary"
+        >
+          Ketuk untuk memutar lagu
+        </button>
+      )}
       <div className="fixed bottom-6 left-6 z-30 flex flex-col items-start gap-3">
         {isSettingsOpen && (
           <div className="flex flex-col gap-3">
