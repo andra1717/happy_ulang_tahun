@@ -6,9 +6,9 @@ import { animatePageOut } from '@/utils/animation/animatePage'
 const pages = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '/project', label: 'Project' },
-  { href: '/resume', label: 'Resume' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/dillew', label: 'Dillew' },
+  { href: '/foto', label: 'Foto' },
+  { href: '/thanks', label: 'Thanks' },
 ] as const
 
 export default function Navbar() {

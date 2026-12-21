@@ -1,10 +1,10 @@
 import Image from 'next/image'
 import TextSection from '@/components/common/TextSection'
 
-export default function Resume() {
+export default function Foto() {
   return (
     <div className="flex flex-col items-center justify-center">
-      <TextSection icon="📸" text="SO CUTE" />
+      <TextSection icon="📸" text="Foto" />
       <div className="mt-5 flex w-full max-w-[810px] flex-col items-end gap-4 md:mt-10">
         <a
           href="/dilaa.png"

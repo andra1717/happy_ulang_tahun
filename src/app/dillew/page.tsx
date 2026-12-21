@@ -8,10 +8,10 @@ const birthdayPhotos = [
   { src: '/dila-gallery-4.jpeg', alt: 'Foto Dila 4' },
 ]
 
-export default function Project() {
+export default function Dillew() {
   return (
     <div>
-      <TextSection icon="⚒️" text="The baddest baddie in Bengkalis." />
+      <TextSection icon="💖" text="Dillew" />
       <div className="my-10 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
         {birthdayPhotos.map((photo, index) => (
           <div

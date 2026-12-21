@@ -2,8 +2,9 @@
 
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import TextSection from '@/components/common/TextSection'
 
-export default function Contact() {
+export default function Thanks() {
   const answers = ['Iya, suka banget', 'Iya, sangat suka'] as const
   const [answer, setAnswer] = useState<(typeof answers)[number] | null>(null)
   const [isAlertOpen, setIsAlertOpen] = useState(false)
@@ -20,6 +21,7 @@ export default function Contact() {
 
   return (
     <div className="flex min-h-[calc(100vh-12rem)] flex-col items-center justify-center gap-6 xl:px-64">
+      <TextSection icon="🙏" text="Thanks" classNames="text-center" />
       <button
         type="button"
         aria-haspopup="dialog"
