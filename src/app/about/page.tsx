@@ -6,7 +6,7 @@ import Image from 'next/image';
 export default function About() {
   return (
     <section className="text-black-primary">
-      <TextSection icon="😎" text="it's More About Dilla." />
+      <TextSection icon="😎" text="HII DILLA" />
       <div className="mx-auto mb-12 mt-8 flex flex-col items-center justify-center md:gap-10 lg:flex-row">
         <div className="profile-photo-background relative aspect-auto h-60 w-60 items-baseline justify-center rounded-3xl border-4 border-black-primary bg-white shadow-image-card shadow-black-primary md:h-96 md:w-1/2 xl:w-96">
           <div className="absolute right-0 flex h-12 w-16 translate-x-8 translate-y-6 items-center justify-center rounded-t-xl rounded-br-xl border-4 border-black-primary bg-orange-primary shadow-image-card shadow-black-primary md:h-16 md:w-20">
